@@ -19,143 +19,169 @@ else
 fi
 
 packages=(
-    7zip
-    adw-gtk-theme
-    amd-ucode
-    anki
-    base
-    base-devel
-    bat
-    bluez-utils
-    brave-origin-bin
-    brightnessctl
-    btop
-    btrfs-progs
-    chezmoi
-    cliphist
-    cmus
-    discord
-    dnsmasq
-    docker
-    dosfstools
-    ethtool
-    fastfetch
-    fd
-    ffmpegthumbnailer
-    foot
-    freesmlauncher-bin
-    fwupd
-    fzf
-    gamemode
-    gimp
-    git
-    gnome-keyring
-    gpu-screen-recorder
-    grim
-    guvcview
-    gvfs
-    gvim
-    hypridle
-    hyprland
-    hyprpicker
-    hyprpolkitagent
-    imv
-    jetbrains-toolbox
-    jq
-    lib32-gamemode
-    lib32-mangohud
-    lib32-mesa
-    lib32-vulkan-radeon
-    libreoffice-fresh
-    libvirt
-    linux
-    linux-firmware
-    localsend-bin
-    man-db
-    man-pages
-    mangohud
-    mesa
-    mpv
-    ncdu
-    networkmanager
-    noctalia
-    noto-fonts
-    noto-fonts-emoji
-    nvtop
-    nwg-look
-    obs-studio
-    obsidian
-    openssh
-    pacman-contrib
-    pandoc-cli
-    papirus-icon-theme
-    paru
-    pipewire
-    pipewire-alsa
-    pipewire-jack
-    pipewire-pulse
-    playerctl
-    powertop
-    qalculate-gtk
-    qbittorrent
-    qemu-full
-    qt5-wayland
-    qt5ct
-    qt6-wayland
-    qt6ct
-    reflector
-    ripgrep
-    rustdesk-bin
-    satty
-    slurp
-    smartmontools
-    snap-pac
-    snapper
-    spicetify-cli
-    spotify-launcher
-    starship
-    steam
-    sudo
-    syncthing
-    telegram-desktop
-    tesseract
-    tesseract-data-eng
-    tesseract-data-rus
-    tesseract-data-ukr
-    thunar
-    thunar-archive-plugin
-    thunar-media-tags-plugin
-    thunar-volman
-    tldr
-    tlp
-    tlp-pd
-    tlp-rdw
-    tree
-    ttf-dejavu
-    ttf-iosevka-nerd
-    ttf-liberation
-    tumbler
-    ufw
-    unzip
-    upower
-    virt-manager
-    vulkan-radeon
-    wget
-    wireplumber
-    xarchiver
-    xdg-desktop-portal-gtk
-    xdg-desktop-portal-hyprland
-    xournalpp
-    yazi
-    yt-dlp
-    zathura
-    zathura-pdf-poppler
-    zbar
-    zed
-    zip
-    zoxide
-    zram-generator
-    zsh
+7zip
+adw-gtk-theme
+amd-ucode
+base
+base-devel
+bat
+bazaar
+bind
+bluez
+bluez-utils
+brave-origin-bin
+brightnessctl
+btop
+btrfs-progs
+chezmoi
+cliphist
+cmus
+discord
+dnsmasq
+docker
+dosfstools
+ethtool
+fastfetch
+fd
+ffmpegthumbnailer
+flatpak
+foot
+fwupd
+fzf
+gamemode
+gimp
+git
+gnome-keyring
+gpu-screen-recorder
+grim
+guvcview
+gvfs
+gvim
+hypridle
+hyprland
+hyprpicker
+hyprpm
+hyprpolkitagent
+imv
+inter-font
+jq
+lib32-gamemode
+lib32-mangohud
+lib32-mesa
+lib32-vulkan-radeon
+libreoffice-fresh
+libvirt
+linux
+linux-firmware
+linux-headers
+linux-lts
+linux-lts-headers
+localsend-bin
+man-db
+man-pages
+mangohud
+mpv
+mtr
+ncdu
+neovim
+networkmanager
+nmap
+noctalia
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+nvtop
+nwg-look
+obs-studio
+obsidian
+ocrmypdf
+openssh
+packettracer
+pacman-contrib
+papirus-folders-git
+papirus-icon-theme
+paru
+pipewire
+pipewire-alsa
+pipewire-jack
+pipewire-pulse
+playerctl
+powertop
+python-pipx
+qalculate-gtk
+qbittorrent
+qemu-full
+qt5-wayland
+qt5ct
+qt6-wayland
+qt6ct
+reflector
+ripgrep
+sbctl
+slurp
+smartmontools
+snap-pac
+snapper
+spicetify-cli
+spotify-launcher
+starship
+steam
+sudo
+swtpm
+syncthing
+systemd-ukify
+tcpdump
+tealdeer
+telegram-desktop
+tesseract
+tesseract-data-eng
+tesseract-data-rus
+tesseract-data-ukr
+thunar
+thunar-archive-plugin
+thunar-media-tags-plugin
+thunar-volman
+tlp
+tlp-pd
+tlp-rdw
+tmux
+tpm2-tools
+tpm2-tss
+traceroute
+tree
+ttf-dejavu
+ttf-iosevka-nerd
+ttf-liberation
+ttf-nerd-fonts-symbols
+tumbler
+ufw
+unzip
+upower
+virt-manager
+virtualbox
+virtualbox-host-dkms
+vulkan-radeon
+webkitgtk-6.0
+wget
+wireplumber
+wireshark-qt
+xarchiver
+xdg-desktop-portal-gtk
+xdg-desktop-portal-hyprland
+xournalpp
+yazi
+yt-dlp
+zathura
+zathura-pdf-poppler
+zbar
+zed
+zip
+zoxide
+zram-generator
+zsh
+zsh-autosuggestions
+zsh-completions
+zsh-syntax-highlighting
 )
 
-paru -S --needed --noconfirm "${packages[@]}"
+paru -S --needed "${packages[@]}"

@@ -1,4 +1,4 @@
-config_version = 16
+config_version = 20
 
 [audio]
 enable_overdrive = true
@@ -37,6 +37,8 @@ address = "Kyiv, Ukraine"
 
 [lockscreen]
 fingerprint = false
+transition = [ "wipe" ]
+transition_duration = 500
 
 [lockscreen_widgets]
 enabled = true
@@ -136,11 +138,15 @@ target_lang = "ru"
 enabled = [ "thepunkoff/pomodoro", "noctalia/screen_recorder" ]
 
 [shell]
+clipboard_auto_paste = "ctrl_v"
+clipboard_history_max_entries = 500
 corner_radius_scale = 0.0
 font_family = "Inter"
 popup_shadows = false
 
     [shell.launcher]
+    app_grid = true
+    auto_paste = "ctrl_v"
     pinned = [ "obsidian", "spotify-launcher", "steam", "discord", "virt-manager", "brave-origin" ]
     show_session_button = false
     show_settings_button = false
@@ -169,19 +175,19 @@ wallpaper_scheme = "m3-content"
 
     [theme.templates]
     builtin_ids = [ "btop", "foot", "gtk3", "gtk4", "hyprland", "qt" ]
-    community_ids = [ "spicetify", "telegram", "obsidian", "zed", "zathura", "yazi" ]
+    community_ids = [ "spicetify", "telegram", "lazyvim", "obsidian", "zed", "zathura", "yazi" ]
 
 [wallpaper]
 directory = "/home/zeerodex/Pictures/Wallpapers"
 
     [wallpaper.default]
-    path = "/home/zeerodex/Pictures/Wallpapers/wallhaven-k82v5q.png"
+    path = "/home/zeerodex/Pictures/Wallpapers/disco_elysium.jpg"
 
     [wallpaper.last]
-    path = "/home/zeerodex/Pictures/Wallpapers/wallhaven-k82v5q.png"
+    path = "/home/zeerodex/Pictures/Wallpapers/disco_elysium.jpg"
 
     [wallpaper.monitors.eDP-1]
-    path = "/home/zeerodex/Pictures/Wallpapers/wallhaven-k82v5q.png"
+    path = "/home/zeerodex/Pictures/Wallpapers/disco_elysium.jpg"
 
 [weather]
 enabled = false
@@ -219,7 +225,5 @@ type = "alexander/screen-toolkit:widget"
 type = "thepunkoff/pomodoro:widget"
 
 [widget.workspaces]
-empty_color = "on_surface"
-max_label_chars = 5
-occupied_color = "on_surface"
+max_label_chars = 4
 style = "minimal"
