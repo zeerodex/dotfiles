@@ -11,7 +11,7 @@ margin_ends = 0
 padding = 5
 position = "bottom"
 radius = 0
-scale = 0.90000000596046448
+scale = 0.9000000059604645
 shadow = false
 start = [ "workspaces", "input_volume", "output_volume", "brightness", "keyboard_layout", "privacy", "tray" ]
 thickness = 25
@@ -117,7 +117,7 @@ widget_order = [ "lockscreen-login-box@eDP-1", "lockscreen-widget-00000000000000
 layer = "overlay"
 
 [osd]
-background_opacity = 0.99999997764825821
+background_opacity = 0.9999999776482582
 offset_y = 20
 position = "bottom_center"
 
@@ -203,9 +203,6 @@ hide_album_art = true
 hide_when_no_media = true
 max_length = 450
 
-[widget.network]
-show_label = false
-
 [widget.notes]
 type = "noctalia/notes:notes"
 
@@ -216,7 +213,7 @@ hide_inactive = true
 type = "noctalia/screen_recorder:recorder"
 
 [widget.tray]
-scale = 0.85000000000000009
+scale = 0.8500000000000001
 
 [widget.widget]
 type = "alexander/screen-toolkit:widget"

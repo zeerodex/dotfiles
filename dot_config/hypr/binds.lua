@@ -1,10 +1,10 @@
-local term         = "foot"
+local term = "foot"
 local file_manager = "thunar"
-local code_editor  = "zeditor"
-local ipc          = "noctalia msg "
-local ocr          = "~/.config/hypr/scripts/ocr.sh"
-local qr           = "~/.config/hypr/scripts/qr.sh"
-local picker       = "~/.config/hypr/scripts/picker.sh"
+local code_editor = "zeditor"
+local ipc = "noctalia msg "
+local ocr = "~/.config/hypr/scripts/ocr.sh"
+local qr = "~/.config/hypr/scripts/qr.sh"
+local picker = "~/.config/hypr/scripts/picker.sh"
 
 -- Window management
 hl.bind("SUPER + Q", hl.dsp.window.close())
@@ -19,12 +19,14 @@ hl.bind("SUPER + J", hl.dsp.focus({ direction = "down" }))
 hl.bind("SUPER + K", hl.dsp.focus({ direction = "up" }))
 hl.bind("SUPER + L", hl.dsp.focus({ direction = "right" }))
 hl.bind("SUPER + space", function()
-    local window = hl.get_active_window()
-    if not window then return end
-    hl.dispatch(hl.dsp.window.cycle_next({
-        floating = not window.floating,
-        tiled = window.floating,
-    }))
+	local window = hl.get_active_window()
+	if not window then
+		return
+	end
+	hl.dispatch(hl.dsp.window.cycle_next({
+		floating = not window.floating,
+		tiled = window.floating,
+	}))
 end, { description = "Switch focus between tiled and floating windows" })
 
 -- Window movement
@@ -48,12 +50,11 @@ hl.bind("SUPER + SHIFT + R", hl.dsp.layout("colresize -conf"))
 hl.bind("SUPER + SHIFT + F", hl.dsp.layout("fit active"))
 hl.bind("SUPER + SHIFT + E", hl.dsp.layout("fit expand"))
 
-
 -- Applications
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd(term))
 hl.bind("SUPER + SHIFT + RETURN", hl.dsp.exec_cmd(term, { float = true, size = { 900, 600 } }))
 hl.bind("SUPER + E", hl.dsp.exec_cmd(file_manager))
-hl.bind("SUPER + Y", hl.dsp.exec_cmd("EDITOR=vim " .. term .. " -e yazi"))
+hl.bind("SUPER + Y", hl.dsp.exec_cmd(term .. " -e zsh -ic 'yazi'"))
 hl.bind("SUPER + N", hl.dsp.exec_cmd(code_editor))
 hl.bind("XF86Calculator", hl.dsp.exec_cmd("qalculate-gtk"))
 hl.bind("SUPER + T", hl.dsp.exec_cmd("localsend"))
@@ -74,31 +75,31 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
 hl.bind("SUPER + S", hl.dsp.submap("screenshot"))
 
 hl.define_submap("screenshot", function()
-    hl.bind("F", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
-    hl.bind("R", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
-    hl.bind("A", hl.dsp.exec_cmd(ipc .. "screenshot-annotate"))
+	hl.bind("F", hl.dsp.exec_cmd(ipc .. "screenshot-fullscreen"))
+	hl.bind("R", hl.dsp.exec_cmd(ipc .. "screenshot-region"))
+	hl.bind("A", hl.dsp.exec_cmd(ipc .. "screenshot-annotate"))
 
-    hl.bind("Q", hl.dsp.exec_cmd(qr))
-    hl.bind("P", hl.dsp.exec_cmd(picker))
-    hl.bind("C", hl.dsp.exec_cmd(picker))
+	hl.bind("Q", hl.dsp.exec_cmd(qr))
+	hl.bind("P", hl.dsp.exec_cmd(picker))
+	hl.bind("C", hl.dsp.exec_cmd(picker))
 
-    hl.bind("catchall", hl.dsp.submap("reset"))
-    hl.bind("ESCAPE", hl.dsp.submap("reset"))
+	hl.bind("catchall", hl.dsp.submap("reset"))
+	hl.bind("ESCAPE", hl.dsp.submap("reset"))
 end)
 
 -- OCR
 hl.bind("SUPER + O", hl.dsp.submap("ocr"))
 
 hl.define_submap("ocr", function()
-    hl.bind("E", hl.dsp.exec_cmd(ocr .. " eng"))
-    hl.bind("U", hl.dsp.exec_cmd(ocr .. " ukr"))
-    hl.bind("R", hl.dsp.exec_cmd(ocr .. " rus"))
-    hl.bind("A", hl.dsp.exec_cmd(ocr .. " all"))
-    hl.bind("O", hl.dsp.exec_cmd(ocr .. " all"))
-    hl.bind("SPACE", hl.dsp.exec_cmd(ocr .. " all"))
+	hl.bind("E", hl.dsp.exec_cmd(ocr .. " eng"))
+	hl.bind("U", hl.dsp.exec_cmd(ocr .. " ukr"))
+	hl.bind("R", hl.dsp.exec_cmd(ocr .. " rus"))
+	hl.bind("A", hl.dsp.exec_cmd(ocr .. " all"))
+	hl.bind("O", hl.dsp.exec_cmd(ocr .. " all"))
+	hl.bind("SPACE", hl.dsp.exec_cmd(ocr .. " all"))
 
-    hl.bind("catchall", hl.dsp.submap("reset"))
-    hl.bind("ESCAPE", hl.dsp.submap("reset"))
+	hl.bind("catchall", hl.dsp.submap("reset"))
+	hl.bind("ESCAPE", hl.dsp.submap("reset"))
 end)
 
 -- Volume controls
@@ -119,15 +120,15 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"), { loc
 
 -- Numbered workspaces
 for i = 1, 9 do
-    hl.bind("SUPER + " .. i, hl.dsp.focus({ workspace = i }))
+	hl.bind("SUPER + " .. i, hl.dsp.focus({ workspace = i }))
 end
 
 for i = 1, 9 do
-    hl.bind("SUPER + SHIFT + " .. i, hl.dsp.window.move({ workspace = i, follow = true }))
+	hl.bind("SUPER + SHIFT + " .. i, hl.dsp.window.move({ workspace = i, follow = true }))
 end
 
 for i = 1, 9 do
-    hl.bind("SUPER + ALT + " .. i, hl.dsp.window.move({ workspace = i, follow = false }))
+	hl.bind("SUPER + ALT + " .. i, hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
 -- Named workspaces

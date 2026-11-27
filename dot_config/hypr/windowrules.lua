@@ -27,14 +27,11 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    match = {
-        title =
-        "^(Open.*Files?|Open [F|f]older.*|Save.*Files?|Save.*As|Save|All Files|.*wants to [open|save].*|[C|c]hoose.*|[R|r]ename.*)"
-    },
-    float = true
+	match = {
+		title = "^(Open.*Files?|Open [F|f]older.*|Save.*Files?|Save.*As|Save|All Files|.*wants to [open|save].*|[C|c]hoose.*|[R|r]ename.*)",
+	},
+	float = true,
 })
-
-
 
 hl.window_rule({
 	name = "picture-in-picture",
@@ -62,6 +59,18 @@ hl.window_rule({
 	size = { 1440, 900 },
 })
 
+hl.window_rule({
+	name = "packettracer",
+	match = { class = "^(PacketTracer)$" },
+	float = true,
+})
+
+hl.window_rule({
+	name = "bitwarden-brave-extension",
+	match = { class = "^(brave-nngceckbapebfimnlniiiahkandclblb-.*)$" },
+	float = true,
+})
+
 -- Workspaces
 hl.window_rule({
 	name = "browsers",
@@ -85,20 +94,6 @@ hl.window_rule({
 	name = "obsidian",
 	match = { class = "^(md.obsidian.Obsidian)$" },
 	workspace = "name:memo silent",
-})
-
-hl.window_rule({
-	name = "office-suites",
-	match = { class = "^(libreoffice.*|ONLYOFFICE)$" },
-	workspace = "3 silent",
-})
-
-hl.window_rule({
-	name = "zoom",
-	match = { class = "^(Zoom)$" },
-	workspace = "5 silent",
-	focus_on_activate = false,
-	idle_inhibit = "focus",
 })
 
 -- Games
@@ -155,10 +150,4 @@ hl.layer_rule({
 	ignore_alpha = 0.5,
 	blur = true,
 	blur_popups = true,
-})
-
-hl.window_rule({
-  name = "packettracer-float",
-  match = { class = "PacketTracer" },  -- verify with hyprctl clients
-  float = true,
 })

@@ -5,7 +5,7 @@
 	<name>Open Terminal Here</name>
 	<submenu></submenu>
 	<unique-id>1786278575777788-1</unique-id>
-	<command>foot -D %f</command>
+	<command>exo-open --working-directory %f --launch TerminalEmulator</command>
 	<description>Open foot terminal in this directory</description>
 	<range></range>
 	<patterns>*</patterns>
